@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 16%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 16%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 220 20% 8%;
+
+    --muted: 220 15% 22%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 45 100% 50%;
+
+    --radius: 0px;
+
+    --sidebar-background: 220 18% 14%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 110 100% 55%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 22%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 25%;
+    --sidebar-ring: 110 100% 55%;
+
+    --pixel-green: 45 100% 50%;
+    --pixel-yellow: 45 100% 50%;
+    --pixel-blue: 220 80% 55%;
+    --pixel-dark: 220 20% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  .pixel-border {
+    box-shadow:
+      4px 0 0 0 hsl(var(--border)),
+      -4px 0 0 0 hsl(var(--border)),
+      0 4px 0 0 hsl(var(--border)),
+      0 -4px 0 0 hsl(var(--border));
+  }
+
+  .pixel-border-green {
+    box-shadow:
+      4px 0 0 0 hsl(var(--pixel-green)),
+      -4px 0 0 0 hsl(var(--pixel-green)),
+      0 4px 0 0 hsl(var(--pixel-green)),
+      0 -4px 0 0 hsl(var(--pixel-green));
+  }
+
+  .pixel-border-yellow {
+    box-shadow:
+      4px 0 0 0 hsl(var(--pixel-yellow)),
+      -4px 0 0 0 hsl(var(--pixel-yellow)),
+      0 4px 0 0 hsl(var(--pixel-yellow)),
+      0 -4px 0 0 hsl(var(--pixel-yellow));
+  }
+
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 10px hsl(45 100% 50% / 0.6), 0 0 30px hsl(45 100% 50% / 0.3);
+  }
+
+  .text-glow-yellow {
+    text-shadow: 0 0 10px hsl(45 100% 50% / 0.6), 0 0 30px hsl(45 100% 50% / 0.3);
+  }
+
+  .box-glow-green {
+    box-shadow:
+      4px 0 0 0 hsl(var(--pixel-green)),
+      -4px 0 0 0 hsl(var(--pixel-green)),
+      0 4px 0 0 hsl(var(--pixel-green)),
+      0 -4px 0 0 hsl(var(--pixel-green)),
+      0 0 20px hsl(45 100% 50% / 0.3);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pixel-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pixel-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
